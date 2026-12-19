@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">读屏搜题</string>
+    <string name="a11y_label">读屏搜题</string>
+    <string name="a11y_desc">用于截屏识别题目、展示答案悬浮层以及可选的自动点击</string>
+</resources>
