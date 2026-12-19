@@ -17,6 +17,7 @@ import android.view.WindowManager
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
+import com.meadow.tools.MainActivity
 import com.meadow.tools.core.Logs
 import com.meadow.tools.runtime.EngineRuntime
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -64,7 +65,7 @@ class CaptureAccessibilityService : AccessibilityService() {
                 if (foregroundApplicationPackage() == packageName &&
                     ForegroundTracker.currentSelfActivity()?.contains("DebugQuestionActivity") != true
                 ) {
-                    ForegroundTracker.recordSelfActivity("$packageName.MainActivity")
+                    ForegroundTracker.recordSelfActivity(MainActivity::class.java.name)
                 }
             } catch (_: Exception) {
             }

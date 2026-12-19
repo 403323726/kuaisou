@@ -68,7 +68,9 @@
 
 ## 使用方式
 
-1. 从 [Releases](https://github.com/403323726/kuaisou/releases/latest) 下载最新 APK（Android 11 及以上）。
+1. 从 [Releases](https://github.com/403323726/kuaisou/releases/latest) 下载对应 APK（Android 11 及以上）：
+   - **release**：包名 `com.meadow.tools`，版本号 `1.6.35`，release keystore 签名。
+   - **debug**：包名 `com.meadow.tools.debug`，版本号 `1.6.35-debug`，debug 签名；可与 release 版同时安装。
 2. 首次打开后，按工作台提示依次开启：
    - 无障碍服务「读屏搜题」
    - 悬浮层权限
@@ -121,11 +123,14 @@ cd kuaisou
 
 # 按本机环境设置 JAVA_HOME 与 ANDROID_HOME 后：
 ./gradlew :app:testDebugUnitTest :app:assembleDebug
+
+# 需要已配置本地 keystore.properties
+./gradlew :app:assembleRelease
 ```
 
-Windows PowerShell 下可使用 `.\gradlew.bat :app:testDebugUnitTest :app:assembleDebug`。也可以直接用 Android Studio 打开项目根目录。构建产物位于 `app/build/outputs/apk/debug/app-debug.apk`。
+Windows PowerShell 下可使用 `.\gradlew.bat ...`（同样支持 `:app:assembleDebug` 与 `:app:assembleRelease`）。也可以直接用 Android Studio 打开项目根目录。debug APK 位于 `app/build/outputs/apk/debug/app-debug.apk`，release APK 位于 `app/build/outputs/apk/release/app-release.apk`。
 
-> 当前 Release 中的 APK 为调试签名构建，便于直接侧载和覆盖安装同签名版本；正式分发前请配置自己的 release 签名。APK 体积较大，主要来自内置 OCR 模型与 ONNX Runtime。
+> debug 构建自动使用调试证书，并带 `.debug` 包名与 `-debug` 版本后缀；release 构建读取本地 `keystore.properties` 使用独立 keystore 签名，keystore 与属性文件不会提交到仓库。从旧版 `com.meadow.tools` 调试签名包切换到 release 版时，需要先卸载旧版再安装（建议先导出题库备份）。APK 体积较大，主要来自内置 OCR 模型与 ONNX Runtime。
 
 ## 隐私与说明
 

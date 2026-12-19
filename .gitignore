@@ -14,5 +14,8 @@ app/build/
 *.log
 *.keystore
 *.jks
+*.p12
+keystore/
+keystore.properties
 .DS_Store
 Thumbs.db

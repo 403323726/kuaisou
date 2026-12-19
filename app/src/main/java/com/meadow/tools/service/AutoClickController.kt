@@ -60,7 +60,7 @@ class AutoClickController(private val scope: CoroutineScope) {
             return
         }
         val selfPkg = AppGraph.appContext.packageName
-        val selfUi = rootPackage == selfPkg && ForegroundTracker.isSelfUiScreen(selfPkg)
+        val selfUi = rootPackage == selfPkg && ForegroundTracker.isSelfUiScreen()
         if (rootPackage == "com.android.systemui" || selfUi) {
             Logs.w("AutoClick", "foreground is self/systemui: $rootPackage")
             return

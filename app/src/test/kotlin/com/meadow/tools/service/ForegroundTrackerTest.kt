@@ -16,6 +16,16 @@ class ForegroundTrackerTest {
     }
 
     @Test
+    fun selfUiDetectionUsesActivityClassInsteadOfApplicationId() {
+        ForegroundTracker.clear()
+        ForegroundTracker.recordSelfActivity("com.meadow.tools.MainActivity")
+        assertTrue(ForegroundTracker.isSelfUiScreen())
+        // The debug fixture activity remains exempt from the self-UI block.
+        ForegroundTracker.recordSelfActivity("com.meadow.tools.DebugQuestionActivity")
+        assertFalse(ForegroundTracker.isSelfUiScreen())
+    }
+
+    @Test
     fun recentCandidatesExcludeSelfSystemUiAndHome() {
         ForegroundTracker.clear()
         ForegroundTracker.setHomePackages(setOf("com.android.launcher"))

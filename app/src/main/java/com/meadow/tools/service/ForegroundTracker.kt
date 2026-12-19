@@ -34,10 +34,12 @@ object ForegroundTracker {
 
     fun currentSelfActivity(): String? = selfActivity
 
-    /** True when the foreground is one of OUR screens that must never be OCR'd. */
-    fun isSelfUiScreen(selfPkg: String): Boolean = selfActivity?.let {
-        it == "$selfPkg.MainActivity" || it.startsWith("$selfPkg.MainActivity")
-    } ?: false
+    /**
+     * True when the foreground is one of OUR screens that must never be OCR'd.
+     * The Activity class package is the namespace, so it does not change when a build
+     * type adds an applicationId suffix (e.g. the debug `.debug` package).
+     */
+    fun isSelfUiScreen(): Boolean = selfActivity?.endsWith(".MainActivity") == true
 
     /** 最近使用过的、可尝试切回前台的候选包名（已排除自己、桌面与 SystemUI）。 */
     fun recentCandidates(selfPkg: String): List<String> = synchronized(lock) {

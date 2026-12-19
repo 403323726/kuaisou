@@ -27,7 +27,7 @@ import kotlinx.coroutines.runBlocking
 
 /**
  * Debug-only fixture screen for end-to-end OCR / bank / overlay verification.
- * Launch with: adb shell am start -n com.meadow.tools/.DebugQuestionActivity --ez start_engine true
+ * Launch with: adb shell am start -n com.meadow.tools.debug/com.meadow.tools.DebugQuestionActivity --ez start_engine true
  */
 class DebugQuestionActivity : Activity() {
     override fun onCreate(savedInstanceState: Bundle?) {
