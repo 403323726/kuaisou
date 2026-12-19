@@ -14,6 +14,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.os.Build
 import android.text.TextPaint
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
 import android.view.MotionEvent
@@ -48,7 +49,6 @@ class RegionCropSelection(
 ) {
     private val appContext: Context = context.applicationContext
     private val density = appContext.resources.displayMetrics.density
-    private val scaledDensity = appContext.resources.displayMetrics.scaledDensity
     private val existingRect: Rect? = existing
     private var root: FrameLayout? = null
     private var cropView: FourPointCropView? = null
@@ -240,7 +240,11 @@ class RegionCropSelection(
         }
         private val hintPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.WHITE
-            textSize = 17f * scaledDensity
+            textSize = TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_SP,
+                17f,
+                resources.displayMetrics
+            )
             typeface = android.graphics.Typeface.DEFAULT_BOLD
             textAlign = Paint.Align.CENTER
         }

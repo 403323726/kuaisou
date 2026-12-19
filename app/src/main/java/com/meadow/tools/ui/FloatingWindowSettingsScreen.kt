@@ -97,7 +97,8 @@ fun FloatingWindowSettingsScreen(
                     value = settings.floatTextAlpha,
                     range = 0f..1f,
                     valueText = "${(settings.floatTextAlpha * 100).roundToInt()}%",
-                    onChange = { v -> scope.launch { AppGraph.settings.setFloatTextAlpha(v) } }
+                    onChange = { v -> scope.launch { AppGraph.settings.setFloatTextAlpha(v) } },
+                    steps = 9
                 )
             }
 
@@ -108,7 +109,8 @@ fun FloatingWindowSettingsScreen(
                     value = settings.floatPanelAlpha,
                     range = 0f..1f,
                     valueText = "${(settings.floatPanelAlpha * 100).roundToInt()}%",
-                    onChange = { v -> scope.launch { AppGraph.settings.setFloatBackgroundAlpha(v) } }
+                    onChange = { v -> scope.launch { AppGraph.settings.setFloatBackgroundAlpha(v) } },
+                    steps = 9
                 )
             }
 

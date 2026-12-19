@@ -40,6 +40,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
@@ -77,7 +78,11 @@ fun AppRoot() {
     // 底栏随主内容区滚动方向动画显示/隐藏；切换主标签或设置页面时恢复显示。
     val bottomBarVisible = rememberSaveable { mutableStateOf(true) }
     val scrollAccumulator = remember { mutableFloatStateOf(0f) }
-    val hideThreshold = with(LocalDensity.current) { 12.dp.toPx() }
+    var bottomBarHeightPx by remember { mutableFloatStateOf(0f) }
+    val baseHideThreshold = with(LocalDensity.current) { 12.dp.toPx() }
+    // 隐藏底栏会扩大内容视口。若只按很小的位移隐藏，短页面会从“刚好可滚动”变成“完全不可滚动”，
+    // 底栏便再也划不出来。阈值必须大于底栏高度，保证隐藏后仍有滚动余量。
+    val hideThreshold = maxOf(baseHideThreshold, bottomBarHeightPx + baseHideThreshold)
     val bottomBarScrollConnection = remember(hideThreshold) {
         object : NestedScrollConnection {
             override fun onPostScroll(
@@ -86,6 +91,11 @@ fun AppRoot() {
                 source: NestedScrollSource
             ): Offset {
                 val dy = consumed.y
+                // 顶部继续下拉时恢复底栏，即使当前内容已经不够滚动。
+                if (available.y > 0f && !bottomBarVisible.value) {
+                    bottomBarVisible.value = true
+                    scrollAccumulator.floatValue = 0f
+                }
                 // 页面内容向上滚动 / 向下浏览时 dy 为负：隐藏底栏。
                 if (dy < 0f) {
                     if (scrollAccumulator.floatValue > 0f) scrollAccumulator.floatValue = 0f
@@ -135,7 +145,16 @@ fun AppRoot() {
                 ) + fadeOut(tween(140)),
                 label = "bottom-bar-visibility"
             ) {
-                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .onSizeChanged { size ->
+                            if (size.height > 0) {
+                                bottomBarHeightPx = maxOf(bottomBarHeightPx, size.height.toFloat())
+                            }
+                        },
+                    contentAlignment = Alignment.Center
+                ) {
                     ShortNavigationBar {
                     ShortNavigationBarItem(
                         selected = tab == MainTab.WORKBENCH,

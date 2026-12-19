@@ -12,6 +12,7 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.text.TextPaint
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -91,7 +92,11 @@ private class TapPickerView(
     private val maskPaint = Paint().apply { color = Color.parseColor("#99000000") }
     private val hintPaint = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
-        textSize = 16f * density
+        textSize = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_SP,
+            17f,
+            resources.displayMetrics
+        )
     }
     private val btnBg = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.parseColor("#CC222222")
@@ -99,7 +104,11 @@ private class TapPickerView(
     }
     private val btnText = TextPaint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.WHITE
-        textSize = 15f * density
+        textSize = TypedValue.applyDimension(
+            TypedValue.COMPLEX_UNIT_SP,
+            15f,
+            resources.displayMetrics
+        )
     }
     private val cancelRect = RectF()
     private val location = IntArray(2)

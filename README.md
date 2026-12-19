@@ -5,7 +5,7 @@
 [![Android](https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Kotlin-2.2-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Jetpack Compose](https://img.shields.io/badge/UI-Jetpack%20Compose-4285F4?logo=jetpackcompose&logoColor=white)](https://developer.android.com/jetpack/compose)
-[![Release](https://img.shields.io/badge/release-v1.6.35-2E7D32)](https://github.com/403323726/kuaisou/releases/latest)
+[![Release](https://img.shields.io/badge/release-v1.6.36-2E7D32)](https://github.com/403323726/kuaisou/releases/latest)
 
 **读屏搜题**是一款面向学习与复习场景的 Android 应用。它通过无障碍服务获取屏幕内容，在本机完成 OCR 和题库匹配；可选接入 AI 进行题库未命中时的补充作答、题目识图或课件辅助。应用提供悬浮窗、覆盖层与自动点击等显示/操作方式，并支持题库与课件资料的本地导入。
 
@@ -69,8 +69,8 @@
 ## 使用方式
 
 1. 从 [Releases](https://github.com/403323726/kuaisou/releases/latest) 下载对应 APK（Android 11 及以上）：
-   - **release**：包名 `com.meadow.tools`，版本号 `1.6.35`，release keystore 签名。
-   - **debug**：包名 `com.meadow.tools.debug`，版本号 `1.6.35-debug`，debug 签名；可与 release 版同时安装。
+   - **release**：包名 `com.meadow.tools`，版本号 `1.6.36`，release keystore 签名。
+   - **debug**：包名 `com.meadow.tools.debug`，版本号 `1.6.36-debug`，debug 签名；可与 release 版同时安装。
 2. 首次打开后，按工作台提示依次开启：
    - 无障碍服务「读屏搜题」
    - 悬浮层权限

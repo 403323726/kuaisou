@@ -14,8 +14,8 @@
 
 - 应用：读屏搜题 / `com.meadow.tools`，Android 11+（`minSdk = 30`），`compileSdk = 37`。
 - 技术栈：Kotlin 2.2、Jetpack Compose、Material 3 Expressive、ONNX Runtime（端侧 PP-OCRv5）、DataStore、SQLite、OkHttp、PDFBox-Android。
-- 当前版本：`1.6.35` / `versionCode 47`。版本号定义在 `app/build.gradle.kts`；关于页读取 `BuildConfig` 显示。
-- 构建变体：release 的包名为 `com.meadow.tools`、版本名为 `1.6.35`；debug 的包名为 `com.meadow.tools.debug`、版本名为 `1.6.35-debug`。两者可同时安装。
+- 当前版本：`1.6.36` / `versionCode 48`。版本号定义在 `app/build.gradle.kts`；关于页读取 `BuildConfig` 显示。
+- 构建变体：release 的包名为 `com.meadow.tools`、版本名为 `1.6.36`；debug 的包名为 `com.meadow.tools.debug`、版本名为 `1.6.36-debug`。两者可同时安装。
 - 核心流程：`EngineService` 协调截屏 → OCR → 题干解析 → 题库/课件检索 → 可选 AI → 悬浮窗/覆盖层/自动点击展示与操作。
 
 ## 目录与职责

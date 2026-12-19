@@ -45,9 +45,11 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -182,22 +184,27 @@ fun BackTopBar(
     modifier: Modifier = Modifier,
     actions: @Composable () -> Unit = {}
 ) {
-    TopAppBar(
-        title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-        navigationIcon = {
-            FilledTonalIconButton(
-                onClick = onBack,
-                shapes = IconButtonDefaults.shapes()
-            ) {
-                Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "返回")
-            }
-        },
-        actions = { actions() },
-        
-        
-        windowInsets = WindowInsets(0, 0, 0, 0),
-        modifier = modifier
-    )
+    // Material3 的 TopAppBar 默认会用 animateColorAsState 过渡容器色。
+    // 主题切换时页面其它区域是瞬时变色，顶栏会因此慢半拍；以容器色为 key 重建顶栏，
+    // 让内部动画从新颜色开始，深浅色切换保持同步。
+    val colors = TopAppBarDefaults.topAppBarColors()
+    key(colors.containerColor) {
+        TopAppBar(
+            title = { Text(title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            navigationIcon = {
+                FilledTonalIconButton(
+                    onClick = onBack,
+                    shapes = IconButtonDefaults.shapes()
+                ) {
+                    Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "返回")
+                }
+            },
+            actions = { actions() },
+            colors = colors,
+            windowInsets = WindowInsets(0, 0, 0, 0),
+            modifier = modifier
+        )
+    }
 }
 
 @Composable

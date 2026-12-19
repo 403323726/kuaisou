@@ -20,8 +20,8 @@ android {
         applicationId = "com.meadow.tools"
         minSdk = 30
         targetSdk = 37
-        versionCode = 47
-        versionName = "1.6.35"
+        versionCode = 48
+        versionName = "1.6.36"
         ndk { abiFilters += listOf("arm64-v8a", "x86_64") }
     }
 

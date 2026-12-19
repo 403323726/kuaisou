@@ -140,7 +140,8 @@ fun OverlaySettingsScreen(
                     value = overlay.textAlpha,
                     range = 0f..1f,
                     valueText = "${(overlay.textAlpha * 100).roundToInt()}%",
-                    onChange = { value -> update { it.copy(textAlpha = value) } }
+                    onChange = { value -> update { it.copy(textAlpha = value) } },
+                    steps = 9
                 )
             }
             OverlayGroup("背景外观") {
@@ -150,7 +151,8 @@ fun OverlaySettingsScreen(
                     value = overlay.backgroundAlpha,
                     range = 0f..1f,
                     valueText = "${(overlay.backgroundAlpha * 100).roundToInt()}%",
-                    onChange = { value -> update { it.copy(backgroundAlpha = value) } }
+                    onChange = { value -> update { it.copy(backgroundAlpha = value) } },
+                    steps = 9
                 )
             }
             OverlayGroup("行为") {
@@ -166,7 +168,8 @@ fun OverlaySettingsScreen(
                     value = overlay.minConfidence,
                     range = 0f..1f,
                     valueText = "%.2f".format(overlay.minConfidence),
-                    onChange = { value -> update { it.copy(minConfidence = value) } }
+                    onChange = { value -> update { it.copy(minConfidence = value) } },
+                    steps = 19
                 )
             }
         }
@@ -252,7 +255,8 @@ internal fun OverlaySlider(
     range: ClosedFloatingPointRange<Float>,
     valueText: String,
     onChange: (Float) -> Unit,
-    supportingText: String? = null
+    supportingText: String? = null,
+    steps: Int = 0
 ) {
     var local by remember(value) { mutableFloatStateOf(value) }
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -268,7 +272,8 @@ internal fun OverlaySlider(
             value = local.coerceIn(range.start, range.endInclusive),
             onValueChange = { local = it },
             onValueChangeFinished = { onChange(local) },
-            valueRange = range
+            valueRange = range,
+            steps = steps
         )
         if (!supportingText.isNullOrBlank()) {
             Text(
